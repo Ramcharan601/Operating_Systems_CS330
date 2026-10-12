@@ -1,0 +1,59 @@
+PRACTICE LAB 6
+September 25, 2026
+
+1+2+3+4+10 = 20 marks (for the first five questions)
+Time limit: 2 hours
+
+*************************************************************************************************
+
+Q1. Complete the code and fix the errors in q1.c
+
+Q2. Write q2.c. Modify the above code. Use sleep to prevent the threads from exiting, check what happens without and with "pthread_join"
+Check using the command ps -aef -L | grep a.out 
+
+Q3. There are some bugs in q3.c, fix them. There are also some tasks in the code, complete them.
+
+Q4. Run q4.c - is the output correct? If not, fix the code.
+Increase the argument value and check the time taken by the code.
+
+Q5. Compute the sum to N (1+2+.......N) using t threads - take N and t as input arguments (command line arguments). You may refer to sum.png (you will need to modify the code as per the question).
+
+Report two results: 
+(1) using sum array
+(2) using locks (i.e. a single sum variable)
+
+Compare the time by increasing the number of threads as well as increasing N.
+
+
+*****************************************
+
+Bonus - 10 marks
+
+Q6. Write a multithreaded program that calculates various statistics for a list of numbers. This program will read a series of numbers from a file and will then create three separate worker threads. One thread will determine the average of the numbers, the second will determine the maximum value, and the third will determine the minimum value. For example, suppose your program reads the integers
+
+90 81 78 95 79 72 85 
+
+The program will output
+
+The average value is 82
+The minimum value is 72
+The maximum value is 95
+
+
+*****************************************
+
+<from man page>
+
+EXAMPLE
+       A shared global variable x can be protected by a mutex as follows:
+
+              int x;
+              pthread_mutex_t mut = PTHREAD_MUTEX_INITIALIZER;
+
+       All accesses and modifications to x should be bracketed by calls to pthread_mutex_lock and pthread_mutex_unlock as follows:
+
+              pthread_mutex_lock(&mut);
+              /* operate on x */
+              pthread_mutex_unlock(&mut);
+
+******************************************
