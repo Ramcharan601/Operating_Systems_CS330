@@ -1,0 +1,52 @@
+PRACTICE LAB 9
+October 13, 2026
+
+Time limit: 2 hours
+10+20
+
+*************************************************************************************************
+
+Q1. Extend your PL8 Q1 to ensure that consumers take turn in entering the critical section as per their thread id and there is fairness across the consumer threads, i.e. ensure bounded wait. For e.g. thread i gives the next turn to thread i+1. You may refer to the png file.
+
+Please print to a file the consumer thread ID that is entering the critical section.
+Note you are free to use any solution but you cannot use condition variables for this.
+
+// Below is the problem statement from PL8 (Q1)
+Write a parallel producer-consumer code with multiple consumers where the consumers are also writers.
+
+Spawn one producer thread and multiple consumer threads (third argument, see below). The producer thread writes a number to a shared buffer and increments the count (shared variable 'count') of the items in the buffer. The consumer threads read from the buffer and decrements the 'count' after reading. The buffer is of fixed size (say N), and the producer writes NUM_ITEMS (i.e. 1, 2, .., NUM_ITEMS) to the buffer where NUM_ITEMS >> N. The producer thread writes one item at a time, the consumer threads read one item at a time and write to a shared file. The consumer threads write to the same shared file as soon as they read a number (one number per line, no space at the end of the line). Note the total number of lines in the output file will be equal to NUM_ITEMS. 
+Use the name of the output as "output_<number_of_threads>".
+
+Note, use busy waiting and locks for implementing this.
+
+Input: N NUM_ITEMS <Number of consumer threads>
+Output: Time your code and output the time along with the count of the total items consumed by all consumer threads.
+So your code will have one line of output as below:
+<count1> <time1> 
+
+The output should be a file "output_t" where t was the third argument (number of threads).
+
+Before every run, kindly delete this file.
+
+************************************************************************************************
+
+Q2. Implement multiple producers multiple consumers with a bounded buffer using condition variables.
+The buffer is of fixed size (say N), and the producers collectively write NUM_ITEMS (i.e. 1, 2, .., NUM_ITEMS) to the buffer where NUM_ITEMS >> N.
+
+Input: N, NUM_ITEMS, number of producer threads p, number of consumer threads c
+Output: output_c (file containing the items consumed)
+There should be 1 number per line, and there should be a newline after the last number.
+
+Note: The count should match.
+
+*************************************************************************************************
+You may show the TA after doing one problem.
+*************************************************************************************************
+
+Revision (ungraded)
+
+Implement a simple mutual exclusion code (1 producer, 1 consumer) using semaphores (see Lecture28.pdf)
+ 
+*************************************************************************************************
+
+
